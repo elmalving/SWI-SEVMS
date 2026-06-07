@@ -1,0 +1,37 @@
+@startuml UC-M3/M4: Relocate Vehicle and Log Maintenance
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Maintenance\nTechnician" as tech
+actor "Map Service" as map
+actor "Vehicle Service" as vehsvc
+actor "Task Service" as tasksvc
+
+rectangle "Relocate Vehicle and Log Maintenance" {
+    usecase "Relocate Vehicle" as uc1
+    usecase "Update Vehicle\nLocation" as uc2
+    usecase "View High-Demand\nZones" as uc3
+    usecase "Log Maintenance\nActivity" as uc4
+    usecase "Record Repair\nDescription" as uc5
+    usecase "Attach Photos" as uc6
+    usecase "Mark Task\nas Complete" as uc7
+}
+
+tech --> uc1
+tech --> uc3
+tech --> uc4
+tech --> uc7
+
+uc1 ..> uc2 : <<include>>
+uc4 ..> uc5 : <<include>>
+uc4 ..> uc6 : <<extend>>
+
+uc2 --> vehsvc
+uc2 --> map
+uc3 --> map
+uc1 --> vehsvc
+uc4 --> tasksvc
+uc7 --> tasksvc
+
+@enduml

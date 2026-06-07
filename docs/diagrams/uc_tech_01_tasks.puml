@@ -1,0 +1,35 @@
+@startuml UC-M1: View Assigned Maintenance Tasks
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Maintenance\nTechnician" as tech
+actor "Administrator" as admin
+actor "Task Service" as tasksvc
+actor "Vehicle Service" as vehsvc
+
+rectangle "View Assigned Maintenance Tasks" {
+    usecase "View Task List" as uc1
+    usecase "Filter Tasks\nby Priority" as uc2
+    usecase "Filter Tasks\nby Location" as uc3
+    usecase "Accept Task" as uc4
+    usecase "View Vehicle\nDetails" as uc5
+    usecase "Assign Task" as uc6
+}
+
+tech --> uc1
+tech --> uc2
+tech --> uc3
+tech --> uc4
+tech --> uc5
+
+admin --> uc6
+
+uc1 --> tasksvc
+uc2 --> tasksvc
+uc3 --> tasksvc
+uc4 --> tasksvc
+uc6 --> tasksvc
+uc5 --> vehsvc
+
+@enduml

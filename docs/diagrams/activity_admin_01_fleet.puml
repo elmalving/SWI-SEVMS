@@ -1,0 +1,46 @@
+@startuml Activity - UC-A1: Manage Vehicle Fleet
+title Manage Vehicle Fleet
+
+start
+
+:Admin opens fleet management;
+
+switch (Action?)
+case (Add Vehicle)
+    :Admin enters vehicle details\n(license plate, model, battery, location);
+    :Vehicle Service validates data;
+    if (License plate unique?) then (yes)
+        :Vehicle Service saves new vehicle;
+        :Vehicle appears on map as AVAILABLE;
+    else (no)
+        :Show error "Duplicate license plate";
+    endif
+
+case (Update Vehicle)
+    :Admin selects vehicle from fleet list;
+    :Admin modifies vehicle info;
+    :Vehicle Service saves changes;
+
+case (Remove Vehicle)
+    :Admin selects vehicle;
+    :Reservation Service checks active reservations;
+    if (Has active reservations?) then (yes)
+        :Show warning to admin;
+        if (Admin confirms removal?) then (yes)
+            :Cancel active reservations;
+            :Vehicle Service removes vehicle;
+        else (no)
+            :Abort removal;
+        endif
+    else (no)
+        :Vehicle Service removes vehicle;
+    endif
+
+case (View Fleet)
+    :Vehicle Service returns all vehicles;
+    :Display fleet list with status;
+endswitch
+
+stop
+
+@enduml

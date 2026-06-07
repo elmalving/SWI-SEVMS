@@ -1,0 +1,38 @@
+@startuml UC-U3: Start and End Trip
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Regular User" as user
+actor "Trip Service" as tripsvc
+actor "Billing Service" as billsvc
+actor "Vehicle Service" as vehsvc
+
+rectangle "Start and End Trip" {
+    usecase "Unlock Vehicle" as uc1
+    usecase "Start Trip" as uc2
+    usecase "End Trip" as uc3
+    usecase "Lock Vehicle" as uc4
+    usecase "Calculate Trip Cost" as uc5
+    usecase "Process Payment" as uc6
+    usecase "View Trip Summary" as uc7
+}
+
+user --> uc2
+user --> uc3
+user --> uc7
+
+uc2 ..> uc1 : <<include>>
+uc3 ..> uc4 : <<include>>
+uc3 ..> uc5 : <<include>>
+uc5 ..> uc6 : <<include>>
+
+uc1 --> vehsvc
+uc4 --> vehsvc
+uc2 --> tripsvc
+uc3 --> tripsvc
+uc5 --> billsvc
+uc6 --> billsvc
+uc7 --> tripsvc
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml Activity - UC-M3/M4: Relocate Vehicle and Log Maintenance
+title Relocate Vehicle and Log Maintenance
+
+start
+
+:Technician views assigned relocation/maintenance task;
+
+switch (Task type?)
+case (Relocate Vehicle)
+    :Map Service shows high-demand zones;
+    :Technician drives vehicle to target zone;
+    :Technician enters new location\n(or GPS auto-detects);
+    :Vehicle Service updates vehicle location;
+    :Map Service reflects new position;
+
+case (Log Maintenance)
+    :Technician performs maintenance;
+    :Technician records repair description;
+    if (Photos needed?) then (yes)
+        :Technician attaches photos;
+    else (no)
+    endif
+    :Task Service saves maintenance log;
+endswitch
+
+:Technician marks task as complete;
+:Task Service updates task status to DONE;
+:Task Service records completion timestamp;
+
+stop
+
+@enduml

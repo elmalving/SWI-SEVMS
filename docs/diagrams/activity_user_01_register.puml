@@ -1,0 +1,38 @@
+@startuml Activity - UC-U1: Register and Manage Account
+title Register and Manage Account
+
+start
+
+:User provides email and password;
+
+:User Service validates email uniqueness;
+
+if (Email already exists?) then (yes)
+    :Show error "Email already registered";
+    stop
+else (no)
+endif
+
+:Create user account;
+:Send verification email;
+
+if (User verifies email?) then (yes)
+    :Mark account as verified;
+else (no)
+    :Account remains unverified;
+    stop
+endif
+
+:User adds payment method;
+:Billing Service validates card with gateway;
+
+if (Card valid?) then (yes)
+    :Store payment method in User Service;
+    :Account fully activated;
+else (no)
+    :Show error "Invalid payment method";
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml Activity - UC-A3: Manage Users and Permissions
+title Manage Users and Permissions
+
+start
+
+:Admin searches for user;
+:User Service returns user details;
+
+:Admin selects action;
+
+switch (Action?)
+case (Disable Account)
+    :User Service deactivates account;
+    :Reservation Service cancels active reservations;
+    :Vehicle Service releases reserved vehicles;
+    :Notification Service notifies user;
+
+case (Change Role)
+    :Admin selects new role\n(regular / admin / technician);
+    :User Service updates user role;
+    :Log permission change;
+
+case (Delete Account)
+    :Reservation Service cancels active reservations;
+    :User Service anonymizes personal data;
+    :Keep trip records with anonymized user ID;
+    :Remove account;
+    :Notification Service sends deletion confirmation;
+endswitch
+
+stop
+
+@enduml

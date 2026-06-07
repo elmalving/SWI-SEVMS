@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Administrator" as admin
+actor "User Service" as usersvc
+actor "Reservation\nService" as ressvc
+actor "Notification\nService" as notif
+
+rectangle "Manage Users and Permissions" {
+    usecase "Search Users" as uc1
+    usecase "View User Details" as uc2
+    usecase "Disable User Account" as uc3
+    usecase "Change User Role" as uc4
+    usecase "Delete User\n(Anonymize Data)" as uc5
+    usecase "Cancel Active\nReservations" as uc6
+    usecase "Notify User" as uc7
+}
+
+admin --> uc1
+admin --> uc2
+admin --> uc3
+admin --> uc4
+admin --> uc5
+
+uc3 ..> uc6 : <<include>>
+uc3 ..> uc7 : <<include>>
+uc5 ..> uc6 : <<include>>
+
+uc1 --> usersvc
+uc2 --> usersvc
+uc3 --> usersvc
+uc4 --> usersvc
+uc5 --> usersvc
+uc6 --> ressvc
+uc7 --> notif
+@enduml

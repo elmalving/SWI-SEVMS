@@ -1,0 +1,35 @@
+@startuml Activity - UC-M2: Update Vehicle Status
+title Update Vehicle Status
+
+start
+
+:Technician selects vehicle;
+:Vehicle Service returns current status;
+
+:Technician selects new status;
+
+switch (New status?)
+case (Charged)
+    :Technician enters new battery level;
+    :Vehicle Service updates battery level;
+    :Vehicle Service calculates new range;
+    :Vehicle Service sets status to AVAILABLE;
+    :Vehicle appears on public map;
+
+case (Under Repair)
+    :Vehicle Service sets status to MAINTENANCE;
+    :Vehicle removed from public map;
+    :Notification Service notifies admin;
+
+case (Out of Service)
+    :Vehicle Service sets status to OUT_OF_SERVICE;
+    :Vehicle removed from public map;
+    :Notification Service notifies admin;
+    :Task Service creates follow-up task;
+endswitch
+
+:Log status change with timestamp;
+
+stop
+
+@enduml

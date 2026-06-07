@@ -1,0 +1,39 @@
+@startuml Activity - UC-A4/A5: Configure Pricing and View Reports
+title Configure Pricing and View Reports
+
+start
+
+:Admin opens system management;
+
+switch (Action?)
+case (Configure Pricing)
+    :Billing Service loads current pricing config;
+    :Admin modifies rates\n(per-minute, per-km, minimum, unlock fee);
+    :Billing Service validates values (> 0);
+    if (Values valid?) then (yes)
+        :Billing Service saves new pricing config;
+        :New pricing applies to future trips;
+    else (no)
+        :Show validation error;
+    endif
+
+case (Revenue Report)
+    :Admin selects date range;
+    :Trip Service aggregates completed trips;
+    :Billing Service calculates total revenue;
+    :Display report (total revenue, avg trip cost,\ntrips per day);
+
+case (Usage Report)
+    :Admin selects date range;
+    :Trip Service aggregates trip data;
+    :Display report (trips per vehicle,\npeak hours, popular zones);
+
+case (Fleet Utilization)
+    :Vehicle Service returns all vehicles with status;
+    :Calculate utilization metrics\n(% in use, % idle, % maintenance);
+    :Display fleet utilization dashboard;
+endswitch
+
+stop
+
+@enduml

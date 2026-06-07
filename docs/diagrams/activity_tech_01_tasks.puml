@@ -1,0 +1,34 @@
+@startuml Activity - UC-M1: View Assigned Maintenance Tasks
+title View Assigned Maintenance Tasks
+
+start
+
+:Technician opens task list;
+:Task Service loads assigned tasks;
+
+:Display task list with priorities;
+
+if (Apply filters?) then (yes)
+    switch (Filter by?)
+    case (Priority)
+        :Task Service filters by priority\n(high / medium / low);
+    case (Location)
+        :Task Service filters by proximity\nto technician location;
+    endswitch
+    :Display filtered results;
+else (no)
+endif
+
+:Technician selects a task;
+:Vehicle Service returns vehicle details\n(location, status, issue description);
+
+if (Accept task?) then (yes)
+    :Task Service marks task as IN_PROGRESS;
+    :Technician navigates to vehicle;
+else (no)
+    :Return to task list;
+endif
+
+stop
+
+@enduml

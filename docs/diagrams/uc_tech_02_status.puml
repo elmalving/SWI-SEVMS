@@ -1,0 +1,38 @@
+@startuml UC-M2: Update Vehicle Status
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Maintenance\nTechnician" as tech
+actor "Vehicle Service" as vehsvc
+actor "Notification\nService" as notif
+
+rectangle "Update Vehicle Status" {
+    usecase "Select Vehicle" as uc1
+    usecase "Mark as Charged" as uc2
+    usecase "Mark as Under Repair" as uc3
+    usecase "Mark as Out of Service" as uc4
+    usecase "Update Battery Level" as uc5
+    usecase "Notify Admin" as uc6
+    usecase "Remove from\nPublic Map" as uc7
+}
+
+tech --> uc1
+tech --> uc2
+tech --> uc3
+tech --> uc4
+
+uc2 ..> uc5 : <<include>>
+uc3 ..> uc6 : <<include>>
+uc4 ..> uc6 : <<include>>
+uc4 ..> uc7 : <<include>>
+
+uc1 --> vehsvc
+uc2 --> vehsvc
+uc3 --> vehsvc
+uc4 --> vehsvc
+uc5 --> vehsvc
+uc6 --> notif
+uc7 --> vehsvc
+
+@enduml

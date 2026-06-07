@@ -1,0 +1,37 @@
+@startuml UC-A4/A5: Configure Pricing and View Reports
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Administrator" as admin
+actor "Billing Service" as billsvc
+actor "Trip Service" as tripsvc
+actor "Vehicle Service" as vehsvc
+
+rectangle "View Reports and Configure Pricing" {
+    usecase "Set Per-Minute Rate" as uc1
+    usecase "Set Per-Km Rate" as uc2
+    usecase "Set Minimum Charge" as uc3
+    usecase "Set Unlock Fee" as uc4
+    usecase "Generate Revenue\nReport" as uc5
+    usecase "Generate Usage\nReport" as uc6
+    usecase "View Fleet\nUtilization" as uc7
+}
+
+admin --> uc1
+admin --> uc2
+admin --> uc3
+admin --> uc4
+admin --> uc5
+admin --> uc6
+admin --> uc7
+
+uc1 --> billsvc
+uc2 --> billsvc
+uc3 --> billsvc
+uc4 --> billsvc
+uc5 --> tripsvc
+uc6 --> tripsvc
+uc7 --> vehsvc
+
+@enduml

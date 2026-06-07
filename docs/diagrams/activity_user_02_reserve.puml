@@ -1,0 +1,38 @@
+@startuml Activity - UC-U2: Search and Reserve Vehicle
+title Search and Reserve Vehicle
+
+start
+
+:User opens app;
+:System gets user location;
+:Vehicle Service loads available vehicles;
+:Map Service displays vehicles on map;
+
+:User selects a vehicle;
+:Vehicle Service returns vehicle details\n(battery, range, model, price estimate);
+
+:User confirms reservation;
+
+:Reservation Service checks user's active reservations;
+
+if (User already has active reservation?) then (yes)
+    :Show error "Already have active reservation";
+    stop
+else (no)
+endif
+
+:Reservation Service checks vehicle availability;
+
+if (Vehicle available and battery >= 20%?) then (yes)
+    :Vehicle Service sets status to RESERVED;
+    :Create reservation with 15-min expiry;
+    :Notification Service sends confirmation;
+    :Show reservation details to user;
+else (no)
+    :Show error "Vehicle not available";
+    :Suggest alternative nearby vehicles;
+endif
+
+stop
+
+@enduml

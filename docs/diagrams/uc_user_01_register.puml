@@ -1,0 +1,30 @@
+@startuml UC-U1: Register and Manage Account
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Regular User" as user
+actor "User Service" as usersvc
+actor "Billing Service" as billsvc
+
+rectangle "Register and Manage Account" {
+    usecase "Register Account" as uc1
+    usecase "Update Profile" as uc2
+    usecase "Add Payment Method" as uc3
+    usecase "Verify Email" as uc4
+    usecase "Change Password" as uc5
+}
+
+user --> uc1
+user --> uc2
+user --> uc3
+user --> uc5
+
+uc1 ..> uc4 : <<include>>
+uc1 --> usersvc
+uc2 --> usersvc
+uc3 --> usersvc
+uc3 --> billsvc
+uc5 --> usersvc
+
+@enduml
