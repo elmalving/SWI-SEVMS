@@ -1,0 +1,81 @@
+@startuml
+skinparam style strictuml
+
+actor User
+
+boundary API as ": API Layer"
+control Trip as ": TripService"
+control Res as ": ReservationService"
+control Veh as ": VehicleService"
+control Bill as ": BillingService"
+database Repo as ": Repository"
+
+== Start Trip ==
+
+User -> API : Start trip
+activate API
+
+API -> Trip : Start trip request
+activate Trip
+
+Trip -> Res : Validate reservation
+activate Res
+Res --> Trip : Reservation valid
+deactivate Res
+
+Trip -> Veh : Unlock vehicle (IoT)
+activate Veh
+Veh --> Trip : Vehicle unlocked
+deactivate Veh
+
+Trip -> Repo : Create trip record
+activate Repo
+Repo --> Trip : Trip created
+deactivate Repo
+
+Trip --> API : Trip started
+deactivate Trip
+
+API --> User : Success (unlocked)
+deactivate API
+
+== Driving Phase ==
+
+note over User, Trip
+User drives... 
+end note
+
+== End Trip ==
+
+User -> API : End trip
+activate API
+
+API -> Trip : End trip request
+activate Trip
+
+Trip -> Veh : Lock vehicle (IoT)
+activate Veh
+Veh --> Trip : Vehicle locked
+deactivate Veh
+
+Trip -> Bill : Calculate & charge
+activate Bill
+Bill --> Trip : Payment processed
+deactivate Bill
+
+Trip -> Repo : Update trip + create invoice
+activate Repo
+Repo --> Trip : Updated
+deactivate Repo
+
+Trip -> Veh : Set vehicle available
+activate Veh
+Veh --> Trip : Status updated
+deactivate Veh
+
+Trip --> API : Trip ended + Invoice
+deactivate Trip
+
+API --> User : Success (locked & billed)
+deactivate API
+@enduml

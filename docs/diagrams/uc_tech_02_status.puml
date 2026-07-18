@@ -1,6 +1,5 @@
 @startuml UC-M2: Update Vehicle Status
 left to right direction
-skin rose
 
 actor "Maintenance\nTechnician" as tech
 actor "Vehicle Service" as vehsvc

@@ -1,6 +1,5 @@
 @startuml
 left to right direction
-skin rose
 
 actor "Administrator" as admin
 actor "Vehicle Service" as vehsvc

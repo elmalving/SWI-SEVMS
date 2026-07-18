@@ -1,6 +1,5 @@
 @startuml UC-M3/M4: Relocate Vehicle and Log Maintenance
 left to right direction
-skin rose
 
 actor "Maintenance\nTechnician" as tech
 actor "Map Service" as map

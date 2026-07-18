@@ -1,6 +1,5 @@
 @startuml UC-U3: Start and End Trip
 left to right direction
-skin rose
 
 actor "Regular User" as user
 actor "Trip Service" as tripsvc

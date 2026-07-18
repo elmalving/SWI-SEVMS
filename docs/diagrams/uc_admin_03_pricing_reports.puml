@@ -1,6 +1,5 @@
 @startuml UC-A4/A5: Configure Pricing and View Reports
 left to right direction
-skin rose
 
 actor "Administrator" as admin
 actor "Billing Service" as billsvc

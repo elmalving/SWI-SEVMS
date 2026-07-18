@@ -1,6 +1,5 @@
 @startuml UC-U2: Search and Reserve Vehicle
 left to right direction
-skin rose
 
 actor "Regular User" as user
 actor "Map Service" as map

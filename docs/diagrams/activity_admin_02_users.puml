@@ -4,32 +4,32 @@ title Manage Users and Permissions
 start
 
 :Admin searches for user;
-:User Service returns user details;
+:User Service\nreturns user details;
 
 :Admin selects action;
 
 switch (Action?)
 case (Disable Account)
-    :User Service deactivates account;
+    :User Service\ndeactivates account;
     fork
-        :Reservation Service cancels active reservations;
+        :Reservation Service\ncancels active reservations;
     fork again
-        :Vehicle Service releases reserved vehicles;
+        :Vehicle Service\nreleases reserved vehicles;
     fork again
-        :Notification Service notifies user;
+        :Notification Service\nnotifies user;
     end fork
 
 case (Change Role)
     :Admin selects new role\n(regular / admin / technician);
-    :User Service updates user role;
+    :User Service\nupdates user role;
     :Log permission change;
 
 case (Delete Account)
-    :Reservation Service cancels active reservations;
-    :User Service anonymizes personal data;
+    :Reservation Service\ncancels active reservations;
+    :User Service\nanonymizes personal data;
     :Keep trip records with anonymized user ID;
     :Remove account;
-    :Notification Service sends deletion confirmation;
+    :Notification Service\nsends deletion confirmation;
 endswitch
 
 stop

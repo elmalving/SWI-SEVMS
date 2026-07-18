@@ -1,6 +1,5 @@
 @startuml UC-M1: View Assigned Maintenance Tasks
 left to right direction
-skin rose
 
 actor "Maintenance\nTechnician" as tech
 actor "Administrator" as admin

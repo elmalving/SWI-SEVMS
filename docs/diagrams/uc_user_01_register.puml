@@ -1,6 +1,5 @@
 @startuml UC-U1: Register and Manage Account
 left to right direction
-skin rose
 
 actor "Regular User" as user
 actor "User Service" as usersvc

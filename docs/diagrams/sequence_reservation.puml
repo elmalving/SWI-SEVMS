@@ -1,0 +1,46 @@
+@startuml
+skinparam style strictuml
+
+actor User
+
+boundary API as ": API Layer"
+control Res as ": ReservationService"
+control Veh as ": VehicleService"
+database Repo as ": Repository"
+control Notif as ": NotificationService"
+queue Queue as ": EventQueue"
+
+User -> API : Start reservation request
+activate API
+
+API -> Res : Create reservation
+activate Res
+
+Res -> Veh : Check availability
+activate Veh
+Veh --> Res : Availability status
+deactivate Veh
+
+Res -> Veh : Lock vehicle
+activate Veh
+Veh --> Res : Locked confirmation
+deactivate Veh
+
+Res -> Repo : Save reservation
+activate Repo
+Repo --> Res : Saved
+deactivate Repo
+
+Res -> Notif : Send confirmation
+activate Notif
+Notif --> User : Reservation confirmed
+deactivate Notif
+
+Res -> Queue : Schedule expiry
+activate Queue
+deactivate Queue
+
+deactivate Res
+deactivate API
+
+@enduml
