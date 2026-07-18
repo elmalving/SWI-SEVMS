@@ -11,9 +11,13 @@ start
 switch (Action?)
 case (Disable Account)
     :User Service deactivates account;
-    :Reservation Service cancels active reservations;
-    :Vehicle Service releases reserved vehicles;
-    :Notification Service notifies user;
+    fork
+        :Reservation Service cancels active reservations;
+    fork again
+        :Vehicle Service releases reserved vehicles;
+    fork again
+        :Notification Service notifies user;
+    end fork
 
 case (Change Role)
     :Admin selects new role\n(regular / admin / technician);
