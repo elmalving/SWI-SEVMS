@@ -1,7 +1,6 @@
 @startuml UC-U3: Start and End Trip
 left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
+skin rose
 
 actor "Regular User" as user
 actor "Trip Service" as tripsvc
@@ -18,21 +17,21 @@ rectangle "Start and End Trip" {
     usecase "View Trip Summary" as uc7
 }
 
-user --> uc2
-user --> uc3
-user --> uc7
+user -- uc2
+user -- uc3
+user -- uc7
 
 uc2 ..> uc1 : <<include>>
 uc3 ..> uc4 : <<include>>
 uc3 ..> uc5 : <<include>>
 uc5 ..> uc6 : <<include>>
 
-uc1 --> vehsvc
-uc4 --> vehsvc
-uc2 --> tripsvc
-uc3 --> tripsvc
-uc5 --> billsvc
-uc6 --> billsvc
-uc7 --> tripsvc
+uc1 -- vehsvc
+uc4 -- vehsvc
+uc2 -- tripsvc
+uc3 -- tripsvc
+uc5 -- billsvc
+uc6 -- billsvc
+uc7 -- tripsvc
 
 @enduml

@@ -1,7 +1,6 @@
 @startuml UC-U2: Search and Reserve Vehicle
 left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
+skin rose
 
 actor "Regular User" as user
 actor "Map Service" as map
@@ -18,19 +17,19 @@ rectangle "Search and Reserve Vehicle" {
     usecase "Cancel Reservation" as uc6
 }
 
-user --> uc1
-user --> uc2
-user --> uc3
-user --> uc4
-user --> uc6
+user -- uc1
+user -- uc2
+user -- uc3
+user -- uc4
+user -- uc6
 
-uc1 --> map
-uc2 --> map
-uc1 --> vehsvc
-uc3 --> vehsvc
-uc4 --> ressvc
+uc1 -- map
+uc2 -- map
+uc1 -- vehsvc
+uc3 -- vehsvc
+uc4 -- ressvc
 uc4 ..> uc5 : <<include>>
-uc5 --> notif
-uc6 --> ressvc
+uc5 -- notif
+uc6 -- ressvc
 
 @enduml

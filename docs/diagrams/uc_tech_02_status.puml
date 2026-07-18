@@ -1,7 +1,6 @@
 @startuml UC-M2: Update Vehicle Status
 left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
+skin rose
 
 actor "Maintenance\nTechnician" as tech
 actor "Vehicle Service" as vehsvc
@@ -17,22 +16,22 @@ rectangle "Update Vehicle Status" {
     usecase "Remove from\nPublic Map" as uc7
 }
 
-tech --> uc1
-tech --> uc2
-tech --> uc3
-tech --> uc4
+tech -- uc1
+tech -- uc2
+tech -- uc3
+tech -- uc4
 
 uc2 ..> uc5 : <<include>>
 uc3 ..> uc6 : <<include>>
 uc4 ..> uc6 : <<include>>
 uc4 ..> uc7 : <<include>>
 
-uc1 --> vehsvc
-uc2 --> vehsvc
-uc3 --> vehsvc
-uc4 --> vehsvc
-uc5 --> vehsvc
-uc6 --> notif
-uc7 --> vehsvc
+uc1 -- vehsvc
+uc2 -- vehsvc
+uc3 -- vehsvc
+uc4 -- vehsvc
+uc5 -- vehsvc
+uc6 -- notif
+uc7 -- vehsvc
 
 @enduml

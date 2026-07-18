@@ -1,7 +1,6 @@
 @startuml UC-U1: Register and Manage Account
 left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
+skin rose
 
 actor "Regular User" as user
 actor "User Service" as usersvc
@@ -15,16 +14,16 @@ rectangle "Register and Manage Account" {
     usecase "Change Password" as uc5
 }
 
-user --> uc1
-user --> uc2
-user --> uc3
-user --> uc5
+user -- uc1
+user -- uc2
+user -- uc3
+user -- uc5
 
 uc1 ..> uc4 : <<include>>
-uc1 --> usersvc
-uc2 --> usersvc
-uc3 --> usersvc
-uc3 --> billsvc
-uc5 --> usersvc
+uc1 -- usersvc
+uc2 -- usersvc
+uc3 -- usersvc
+uc3 -- billsvc
+uc5 -- usersvc
 
 @enduml

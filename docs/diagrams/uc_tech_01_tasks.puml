@@ -1,7 +1,6 @@
 @startuml UC-M1: View Assigned Maintenance Tasks
 left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
+skin rose
 
 actor "Maintenance\nTechnician" as tech
 actor "Administrator" as admin
@@ -17,19 +16,19 @@ rectangle "View Assigned Maintenance Tasks" {
     usecase "Assign Task" as uc6
 }
 
-tech --> uc1
-tech --> uc2
-tech --> uc3
-tech --> uc4
-tech --> uc5
+tech -- uc1 #green
+tech -- uc2 #green
+tech -- uc3 #green
+tech -- uc4 #green
+tech -- uc5 #green
 
-admin --> uc6
+admin -- uc6 #red
 
-uc1 --> tasksvc
-uc2 --> tasksvc
-uc3 --> tasksvc
-uc4 --> tasksvc
-uc6 --> tasksvc
-uc5 --> vehsvc
+uc1 -- tasksvc
+uc2 -- tasksvc
+uc3 -- tasksvc
+uc4 -- tasksvc
+uc6 -- tasksvc
+uc5 -- vehsvc
 
 @enduml

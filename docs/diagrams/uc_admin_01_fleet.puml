@@ -1,7 +1,6 @@
 @startuml
 left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
+skin rose
 
 actor "Administrator" as admin
 actor "Vehicle Service" as vehsvc
@@ -16,18 +15,18 @@ rectangle "Manage Vehicle Fleet" {
     usecase "Assign Vehicle\nto Zone" as uc6
 }
 
-admin --> uc1
-admin --> uc2
-admin --> uc3
-admin --> uc5
-admin --> uc6
+admin -- uc1
+admin -- uc2
+admin -- uc3
+admin -- uc5
+admin -- uc6
 
 uc1 ..> uc4 : <<include>>
 
-uc1 --> vehsvc
-uc2 --> vehsvc
-uc3 --> vehsvc
-uc5 --> vehsvc
-uc6 --> vehsvc
-uc4 --> ressvc
+uc1 -- vehsvc
+uc2 -- vehsvc
+uc3 -- vehsvc
+uc5 -- vehsvc
+uc6 -- vehsvc
+uc4 -- ressvc
 @enduml
